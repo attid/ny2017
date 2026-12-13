@@ -1,0 +1,269 @@
+@font-face {
+  font-family: Hero;
+  src: url(fonts/FiraSans-HeavyItalic.otf);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  background: #eff5fc;
+  color: #102749;
+  margin: 0;
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+header,
+.row,
+header div,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header {
+  background: #07295b;
+  padding: 14px 5%;
+  color: white;
+  font: 23px Hero;
+  text-transform: uppercase;
+}
+header img {
+  width: 34px;
+}
+main {
+  max-width: 1240px;
+  margin: 32px auto;
+  padding: 0 22px 36px;
+}
+section,
+form,
+.metric,
+dialog {
+  border-radius: 17px;
+  background: white;
+  border: 1px solid #d8e3ef;
+  box-shadow: 0 4px 10px #00397d08;
+  padding: 22px;
+}
+form {
+  width: min(90%, 410px);
+  margin: 14vh auto;
+  padding: 32px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(23px, 3vw, 31px);
+  letter-spacing: -1px;
+}
+form h1 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+input,
+select,
+button,
+a {
+  border-radius: 9px;
+  padding: 10px 15px;
+  font: inherit;
+  border: 1px solid #b5c9e0;
+  color: inherit;
+  background: white;
+}
+form input,
+form button {
+  width: 100%;
+  margin: 6px 0 16px;
+}
+button,
+a {
+  background: #095eca;
+  font: 600 16px system-ui;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+button:hover,
+a:hover {
+  background: #12458e;
+}
+#sync,
+.metric span,
+#empty {
+  color: #50647d;
+  font-size: 14px;
+}
+#metrics,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+.metric {
+  display: grid;
+  align-content: space-between;
+  padding: 18px;
+}
+.metric b {
+  font-size: 28px;
+  color: #0a51ac;
+}
+.charts {
+  grid-template-columns: 1fr 1fr;
+  margin: 16px auto;
+}
+h2,
+summary {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(84px, 38%) 1fr 38px;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.bar b,
+.bar span:last-child {
+  text-align: right;
+}
+progress {
+  width: 100%;
+  height: 12px;
+  border: none;
+  accent-color: #0969df;
+}
+progress::-webkit-progress-bar {
+  background: #e8f1fd;
+  border-radius: 5px;
+}
+progress::-webkit-progress-value {
+  background: #0969df;
+  border-radius: 5px;
+}
+#steps progress::-webkit-progress-value {
+  background: #ffa418;
+}
+#steps .bar {
+  margin: 4px 0;
+}
+section + section,
+section .row {
+  margin-bottom: 0;
+}
+main > section {
+  margin-top: 16px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 20px;
+  text-align: left;
+  font-size: 15px;
+  white-space: nowrap;
+}
+th {
+  color: #476183;
+  background: #f2f7fc;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 11px 10px;
+  border-bottom: 1px solid #e6eff8;
+}
+td button,
+#close {
+  background: none;
+  color: #0759bc;
+  padding: 4px;
+  text-decoration: underline;
+}
+tr:hover td {
+  background: #f3f8ff;
+}
+#empty {
+  text-align: center;
+  padding: 24px;
+}
+summary {
+  cursor: pointer;
+}
+#answers h3 {
+  margin: 30px 0 12px;
+  font-size: 17px;
+}
+#answers .bar {
+  grid-template-columns: minmax(150px, 58%) 1fr 36px;
+}
+dialog {
+  width: min(600px, 96%);
+  max-height: 85vh;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #001e497d;
+}
+#close {
+  float: right;
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+}
+ol {
+  padding-left: 24px;
+}
+li {
+  margin-top: 16px;
+}
+li p {
+  color: #0654aa;
+}
+#error {
+  background: #ffe5dc;
+  color: #912922;
+  padding: 14px;
+  text-align: center;
+}
+@media (max-width: 850px) {
+  #metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .metric:last-child {
+    grid-column: 1/-1;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 0 12px;
+  }
+  section,
+  .metric {
+    padding: 15px;
+  }
+  .filters > * {
+    max-width: 100%;
+    width: 100%;
+  }
+}

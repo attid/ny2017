@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0055bf" />
+    <title>Какой ты супергерой? • New Year Heroes</title>
+    <link rel="icon" href="/static/bolt.svg" />
+    <link rel="preload" href="/static/fonts/FiraSans-HeavyItalic.otf" as="font" crossorigin />
+    <link rel="stylesheet" href="/static/game.css" />
+    <script src="/static/game.js" defer></script>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="stars"></div>
+      <img class="moon" src="/static/moon.webp" alt="" />
+      <div class="city"></div>
+      <img class="pine left" src="/static/pine.webp" alt="" />
+      <img class="pine right" src="/static/pine.webp" alt="" />
+      <img class="hero left" src="/static/boy.webp" alt="" />
+      <img class="hero right" src="/static/girl.webp" alt="" />
+      <div class="snow"></div>
+    </div>
+    <header>
+      <div class="brand">
+        <img src="/static/bolt.svg" alt="" /><span>New Year<br /><b>Heroes</b></span>
+      </div>
+      <button id="sound" type="button" aria-label="Прочитать вслух" title="Прочитать вслух" hidden>
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-width="2.2"
+        >
+          <path fill="currentColor" stroke-linejoin="round" d="M3 9h4l5-5v16l-5-5H3Z" />
+          <path d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <section id="welcome" hidden>
+        <h1 aria-label="Какой ты супергерой?">
+          <svg aria-hidden="true" viewBox="0 0 800 340">
+            <defs>
+              <linearGradient id="red" x2="0" y2="1">
+                <stop stop-color="#ff2014" />
+                <stop offset="1" stop-color="#b00000" />
+              </linearGradient>
+              <linearGradient id="blue" x2="0" y2="1">
+                <stop stop-color="#0748e5" />
+                <stop offset="1" stop-color="#001960" />
+              </linearGradient>
+              <g id="words" text-anchor="middle" stroke-linejoin="round">
+                <text x="400" y="163" textLength="472" lengthAdjust="spacingAndGlyphs" fill="url(#red)">
+                  КАКОЙ ТЫ
+                </text>
+                <text x="400" y="251" textLength="653" lengthAdjust="spacingAndGlyphs" fill="url(#blue)">
+                  СУПЕРГЕРОЙ?
+                </text>
+              </g>
+            </defs>
+            <use href="#words" stroke="#060e27" stroke-width="22" y="9" />
+            <use href="#words" stroke="#060e27" stroke-width="18" />
+            <use href="#words" stroke="white" stroke-width="13" />
+            <use href="#words" />
+          </svg>
+        </h1>
+        <form class="card" id="start">
+          <p>Ответь на <strong>10 вопросов</strong> и&nbsp;узнай свою&nbsp;суперсилу!</p>
+          <label>
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="7" r="4" />
+              <path d="M4 21v-2q0-5 8-5t8 5v2" />
+            </svg>
+            <input
+              id="name"
+              aria-label="Твоё имя"
+              placeholder="Твоё имя"
+              maxlength="30"
+              autocomplete="given-name"
+              required
+            />
+          </label>
+          <button class="cta" type="submit">
+            Начать квест
+            <svg
+              viewBox="0 0 32 32"
+              width="31"
+              height="31"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+              stroke-width="5"
+            >
+              <path d="M4 16H27M17 6l10 10-10 10" />
+            </svg>
+          </button>
+        </form>
+        <div class="reward">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 40 40"
+            stroke="#101532"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          >
+            <path fill="#ff3021" d="M5 17H35V36H5Z M2 11H38V19H2Z" />
+            <path
+              fill="#ffdf00"
+              d="M16 11H24V36H16Z M20 11Q1 13 9 3Q14 0 20 11Q26 -1 31 4Q36 12 20 11Z"
+            />
+          </svg>
+          В конце тебя ждёт именной диплом!
+        </div>
+      </section>
+      <section id="quiz" class="card" hidden>
+        <div class="step" id="progress"></div>
+        <div id="meter"></div>
+        <h2 id="question" tabindex="-1"></h2>
+        <div id="options"></div>
+        <button class="link" id="restart">Начать заново</button>
+      </section>
+      <section id="finish" class="card" hidden>
+        <img id="preview" alt="Твой диплом супергероя" width="310" height="439" />
+        <div>
+          <h2 tabindex="-1" id="winner"></h2>
+          <p id="power"></p>
+          <p id="story"></p>
+          <a class="cta" id="png" download>Скачать PNG</a>
+          <a class="cta blue" id="pdf" download>Скачать PDF</a>
+          <button class="link" id="again">Пройти ещё раз</button>
+        </div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+      <noscript>Чтобы пройти квест, включите JavaScript.</noscript>
+    </main>
+  </body>
+</html>

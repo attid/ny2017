@@ -1,0 +1,14 @@
+services:
+  quest:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SECURE_COOKIES: "0"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - quest-data:/data
+volumes:
+  quest-data:

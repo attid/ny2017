@@ -1,0 +1,9 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" preserveAspectRatio="none">
+<defs>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="3" cy="3" r="1.65" fill="#ff6618"/></pattern>
+<radialGradient id="light"><stop offset="0" stop-color="#fffab2"/><stop offset=".77" stop-color="#ffed12"/><stop offset="1" stop-color="#ffce00" stop-opacity=".35"/></radialGradient>
+<path id="shape" d="M65 167 Q130 156 51 102 Q182 138 118 59 Q240 111 194 21 Q282 80 290 29 Q342 73 370 6 Q412 73 488 22 Q467 72 593 12 Q557 84 693 44 Q621 130 757 92 Q679 156 778 163 Q701 193 787 238 Q667 221 723 300 Q619 248 617 316 Q570 270 511 331 Q501 276 421 326 Q390 278 328 329 Q304 269 190 324 Q223 249 74 294 Q135 224 13 241 Q106 193 20 157Z"/>
+</defs>
+<use xlink:href="#shape" fill="#ffcf00" stroke="#06122d" stroke-width="10" transform="translate(0 5)"/>
+<use xlink:href="#shape" fill="url(#dots)"/><use xlink:href="#shape" fill="url(#light)" stroke="#08112b" stroke-width="5"/>
+</svg>

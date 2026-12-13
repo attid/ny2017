@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Организатор • New Year Heroes</title>
+    <link rel="icon" href="/static/bolt.svg" />
+    <link rel="stylesheet" href="/static/admin.css" />
+    <script src="/static/admin.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div><img src="/static/bolt.svg" alt="" />New Year Heroes</div>
+      <button id="logout" hidden>Выйти</button>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <form hidden id="login">
+      <h1>Вход для организатора</h1>
+      <label for="password">Пароль</label>
+      <input required type="password" id="password" autocomplete="current-password" />
+      <button>Войти</button>
+    </form>
+    <main hidden id="report">
+      <div class="row">
+        <div>
+          <h1>Какой ты супергерой?</h1>
+          <span id="sync"></span>
+        </div>
+        <a href="/api/admin/export" download>Скачать CSV</a>
+      </div>
+      <div id="metrics"></div>
+      <div class="charts">
+        <section>
+          <h2>Герои</h2>
+          <div id="heroes"></div>
+        </section>
+        <section>
+          <h2>На каком вопросе остановились</h2>
+          <div id="steps"></div>
+        </section>
+      </div>
+      <section>
+        <div class="row">
+          <h2>Журнал прохождений</h2>
+          <div class="filters">
+            <input type="search" id="search" placeholder="Поиск по имени" aria-label="Поиск по имени" />
+            <select id="filter" aria-label="Статус или герой">
+              <option value="">Все</option>
+              <option value="done">Завершены</option>
+              <option value="pending">Не завершены</option>
+              <option value="excluded">Исключённые</option>
+            </select>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Имя</th>
+                <th>Начало</th>
+                <th>Время</th>
+                <th>Ответы</th>
+                <th>Герой</th>
+                <th>Загрузки</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty">Пока нет прохождений</p>
+      </section>
+      <section>
+        <details>
+          <summary>Статистика ответов по вопросам</summary>
+          <div id="answers"></div>
+        </details>
+      </section>
+    </main>
+    <dialog id="detail">
+      <button id="close" aria-label="Закрыть">×</button>
+      <h2 id="participant"></h2>
+      <ol id="history"></ol>
+      <button id="exclude"></button>
+    </dialog>
+  </body>
+</html>
