@@ -118,9 +118,6 @@ h2:focus {
   width: min(15vw, 31vh);
   bottom: 8%;
 }
-.hero {
-  display: none;
-}
 .welcome .snow {
   display: none;
 }
@@ -478,20 +475,6 @@ noscript {
 @keyframes fall {
   to {
     transform: translate(6vw, 115vh) rotate(720deg);
-  }
-}
-@media (min-width: 761px) {
-  .finish .hero {
-    display: block;
-    width: min(26vw, 47vh);
-    bottom: 7.8%;
-    filter: drop-shadow(0 5px 6px #002a7944);
-  }
-  .hero.left {
-    left: -2%;
-  }
-  .hero.right {
-    right: -2%;
   }
 }
 @media (max-width: 1050px) {
