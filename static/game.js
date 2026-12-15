@@ -1,9 +1,9 @@
 const $ = (id) => document.getElementById(id);
 let busy = false,
-  narration,
   errorTimer;
 const sound = $("sound");
-sound.hidden = !window.speechSynthesis;
+const music = $("music");
+const musicError = "Не удалось включить музыку. Попробуй ещё раз.";
 
 function showError(message) {
   $("error").textContent = message;
@@ -11,25 +11,26 @@ function showError(message) {
   clearTimeout(errorTimer);
   errorTimer = setTimeout(() => ($("error").hidden = true), 5000);
 }
-function silence() {
-  window.speechSynthesis?.cancel();
-  sound.classList.remove("active");
+function updateSound() {
+  sound.setAttribute("aria-pressed", String(!music.paused));
+  sound.title = music.paused ? "Включить музыку" : "Выключить музыку";
 }
-sound.onclick = () => {
-  if (sound.classList.contains("active")) return silence();
-  const voice = new SpeechSynthesisUtterance(narration);
-  voice.lang = "ru-RU";
-  voice.rate = 0.9;
-  voice.onend = () => sound.classList.remove("active");
-  voice.onerror = (e) => {
-    if (!["canceled", "interrupted"].includes(e.error))
-      showError("Не удалось включить озвучку на этом устройстве.");
-    sound.classList.remove("active");
-  };
-  sound.classList.add("active");
-  window.speechSynthesis.speak(voice);
+music.onplay = music.onpause = updateSound;
+music.onerror = () => {
+  music.pause();
+  showError(musicError);
 };
-window.addEventListener("pagehide", silence);
+sound.onclick = async () => {
+  if (!music.paused) return music.pause();
+  if (music.error) music.load();
+  try {
+    await music.play();
+    if ($("error").textContent === musicError) $("error").hidden = true;
+  } catch (error) {
+    if (!music.error && error.name !== "AbortError") showError(musicError);
+  }
+};
+window.addEventListener("pagehide", () => music.pause());
 
 function celebrate() {
   const layer = document.createElement("div");
@@ -45,7 +46,6 @@ function celebrate() {
 }
 
 function display(run, finished) {
-  silence();
   const page = !run ? "welcome" : run.result ? "finish" : "quiz";
   document.body.className = page;
   for (const el of document.querySelectorAll("section")) el.hidden = el.id !== page;
@@ -53,8 +53,6 @@ function display(run, finished) {
     $("start").reset();
     $("preview").removeAttribute("src");
     $("winner").textContent = "";
-    narration =
-      "Какой ты супергерой? Ответь на десять вопросов и узнай свою суперсилу! Напиши своё имя и нажми «Начать квест».";
   } else if (run.result) {
     const [hero, power, story] = run.result;
     $("winner").textContent = run.name + ", ты — " + hero + "!";
@@ -63,7 +61,6 @@ function display(run, finished) {
     const base = "/api/diploma/" + run.id + "/";
     $("preview").src = base + "preview";
     for (const format of ["png", "pdf"]) $(format).href = base + format;
-    narration = ["Ты — " + hero + "!", $("power").textContent, story].join(" ");
     $("winner").focus({ preventScroll: true });
     if (finished) celebrate();
   } else {
@@ -90,7 +87,6 @@ function display(run, finished) {
         return button;
       }),
     );
-    narration = [run.question, ...run.options.map((a, i) => "АБВГ"[i] + ". " + a)].join(". ");
     $("question").focus({ preventScroll: true });
   }
   window.scrollTo(0, 0);
