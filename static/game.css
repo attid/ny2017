@@ -1,6 +1,12 @@
 @font-face {
   font-family: Fira;
+  src: url(fonts/FiraSans-Regular.otf);
+  font-weight: 400;
+}
+@font-face {
+  font-family: Fira;
   src: url(fonts/FiraSans-Bold.otf);
+  font-weight: 700;
 }
 @font-face {
   font-family: Hero;
@@ -22,7 +28,7 @@ body {
   background: #0064cc;
   color: var(--ink);
   font:
-    20px Fira,
+    700 20px Fira,
     sans-serif;
 }
 button,
@@ -113,15 +119,24 @@ h2:focus {
   bottom: 8%;
 }
 .hero {
-  width: min(37vw, 67vh);
-  bottom: 7.8%;
-  filter: drop-shadow(0 5px 6px #002a7944);
+  display: none;
 }
-.hero.left {
-  left: max(1%, 50% - 80vh);
+.welcome .snow {
+  display: none;
 }
-.hero.right {
-  right: max(1%, 50% - 80vh);
+#welcome::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    url(snow.svg) center bottom -1svh / 100% 16svh no-repeat,
+    url(ded-moroz.webp) left bottom 6svh / min(49vw, 79svh) auto no-repeat;
+}
+.welcome .moon {
+  right: 2%;
+  top: 18%;
+  width: min(7vw, 130px);
 }
 header {
   position: absolute;
@@ -184,10 +199,11 @@ main {
   flex-direction: column;
   gap: 0;
   width: 100%;
-  padding-bottom: 3vh;
+  padding-left: 26vw;
+  padding-bottom: 2vh;
 }
 h1 {
-  width: min(60vw, 89vh, 860px);
+  width: min(56vw, 83vh, 860px);
   margin: 0 auto -1.5%;
   transform: rotate(-4deg);
   background: url(burst.svg) center/100% 100%;
@@ -226,7 +242,7 @@ h1 svg {
 }
 strong {
   color: #e32020;
-  font-weight: 400;
+  font-weight: inherit;
 }
 label {
   position: relative;
@@ -289,21 +305,20 @@ input::placeholder {
   gap: 9px;
   align-items: center;
   color: white;
+  background: #042565;
+  border-radius: 22px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 4px 17px 4px 12px;
+  margin-top: 21px;
+  font-size: clamp(16px, 1.32vw, 21px);
 }
 #quiz,
 #finish {
   position: relative;
+}
+#quiz {
   width: min(650px, 95%);
-  padding: 36px 34px 22px;
-}
-body:not(.welcome) .hero {
-  width: min(26vw, 47vh);
-}
-body:not(.welcome) .hero.left {
-  left: -2%;
-}
-body:not(.welcome) .hero.right {
-  right: -2%;
+  padding: 36px 34px;
 }
 .step {
   position: absolute;
@@ -353,6 +368,7 @@ h2 {
   gap: 14px;
   text-align: left;
   font-size: 21px;
+  font-weight: 400;
   line-height: 1.18;
   min-height: 70px;
   border: 3px solid var(--ink);
@@ -361,12 +377,12 @@ h2 {
   box-shadow: 0 3px var(--ink);
   background: #f1f9ff;
 }
-#options b {
+#options span {
   flex: none;
   display: grid;
   place-items: center;
   background: #ffdd0f;
-  font: 24px Hero;
+  font-size: 23px;
   border: 2px solid var(--ink);
   width: 38px;
   height: 38px;
@@ -375,7 +391,6 @@ h2 {
 @media (hover: hover) {
   #options button:hover {
     background: #fff2a2;
-    transform: translateY(-2px);
   }
 }
 #options button.picked {
@@ -463,22 +478,34 @@ noscript {
     transform: translate(6vw, 115vh) rotate(720deg);
   }
 }
+@media (min-width: 761px) {
+  .finish .hero {
+    display: block;
+    width: min(26vw, 47vh);
+    bottom: 7.8%;
+    filter: drop-shadow(0 5px 6px #002a7944);
+  }
+  .hero.left {
+    left: -2%;
+  }
+  .hero.right {
+    right: -2%;
+  }
+}
 @media (max-width: 1050px) {
   h1 {
-    width: min(74vw, 85vh);
+    width: min(64vw, 80vh);
   }
   #start {
     width: min(46vw, 430px);
     padding-inline: 23px;
   }
-  .hero.left {
-    left: -6%;
+  #welcome {
+    padding-left: 32vw;
   }
-  .hero.right {
-    right: -6%;
-  }
-  .hero {
-    width: 41vw;
+  .welcome .moon {
+    top: 4%;
+    right: 67%;
   }
   .moon {
     right: 6%;
@@ -486,6 +513,9 @@ noscript {
   }
   main {
     padding-top: 90px;
+  }
+  .welcome main {
+    padding-block: 60px;
   }
 }
 @media (max-width: 760px) {
@@ -506,15 +536,8 @@ noscript {
   main {
     padding: 100px 12px 48px;
   }
-  .welcome main {
-    padding: 59px 8px 0;
-    justify-content: flex-start;
-  }
-  #welcome {
-    padding: 0;
-  }
   h1 {
-    width: min(100%, 570px);
+    width: min(100%, 55svh, 570px);
     margin-bottom: -6px;
   }
   #start {
@@ -535,23 +558,22 @@ noscript {
   }
   .reward {
     gap: 5px;
+    font-size: clamp(13px, 4vw, 17px);
+    margin-top: 16px;
+    padding: 1px 10px;
   }
   .reward svg {
     width: 26px;
   }
-  .moon {
-    display: none;
+  .moon,
+  .welcome .moon {
+    width: 46px;
+    top: 10px;
+    right: 23%;
   }
-  .hero,
-  .pine,
-  .snow,
   .city {
     bottom: 0;
   }
-  .hero {
-    bottom: 3%;
-  }
-
   .pine {
     width: 18vw;
     bottom: 4%;
@@ -567,7 +589,7 @@ noscript {
   #quiz,
   #finish {
     width: min(100%, 565px);
-    padding: 29px 15px 14px;
+    padding: 29px 15px 25px;
   }
   #options button {
     font-size: 18px;
@@ -576,7 +598,7 @@ noscript {
     min-height: 60px;
     border-width: 2px;
   }
-  #options b {
+  #options span {
     width: 33px;
     height: 33px;
     font-size: 20px;
@@ -597,7 +619,7 @@ noscript {
   #finish {
     flex-direction: column;
     gap: 14px;
-    padding-top: 16px;
+    padding-block: 16px 14px;
   }
   #preview {
     width: min(63%, 29vh);
@@ -613,8 +635,23 @@ noscript {
     font-size: 20px;
     min-height: 50px;
   }
-  body:not(.welcome) .hero {
-    display: none;
+}
+@media (max-width: 760px) and (min-height: 601px), (max-width: 559px) {
+  .welcome main {
+    padding: 59px 8px 0;
+  }
+  #welcome {
+    padding: 0;
+    flex: 1;
+  }
+  #welcome::after {
+    position: static;
+    flex: 1;
+    margin-top: 12px;
+    min-height: 106px;
+    width: 100vw;
+    background-size: 100% 7svh, contain;
+    background-position: center bottom -1svh, left bottom;
   }
 }
 @media (max-height: 740px) and (min-width: 761px) {
@@ -644,33 +681,6 @@ noscript {
     display: none;
   }
 }
-.reward {
-  background: #042565;
-  border-radius: 22px;
-  box-shadow: 0 3px 0 var(--ink);
-  padding: 4px 17px 4px 12px;
-  margin-top: 21px;
-  font-size: clamp(16px, 1.32vw, 21px);
-  text-shadow: none;
-}
-@media (max-width: 760px) {
-  .reward {
-    font-size: clamp(13px, 4vw, 17px);
-    margin-top: 16px;
-    padding: 1px 10px;
-  }
-
-  .hero {
-    width: min(54vw, calc(83svh - 372px));
-    min-width: 32vw;
-  }
-  .hero.left {
-    left: -3%;
-  }
-  .hero.right {
-    right: -3%;
-  }
-}
 @media (max-width: 760px) and (min-height: 750px) {
   .welcome main {
     padding-top: 9svh;
@@ -687,9 +697,6 @@ noscript {
   }
 }
 @media (max-height: 680px) and (max-width: 760px) {
-  .hero {
-    width: clamp(32vw, calc(100svh - 504px), 48vw);
-  }
   #start {
     gap: 10px;
     padding-block: 18px 20px;
@@ -700,16 +707,8 @@ noscript {
 }
 
 @media (max-width: 760px) and (min-width: 481px) and (orientation: portrait) {
-  .hero {
-    width: min(49vw, 32svh);
-  }
   .welcome main {
     padding-top: 70px;
-  }
-}
-@media (max-width: 760px) and (orientation: landscape) {
-  .hero {
-    display: none;
   }
 }
 @media (max-width: 350px) {
@@ -722,6 +721,50 @@ noscript {
   .cta {
     gap: 6px;
     font-size: 20px;
+  }
+}
+@media (min-width: 560px) and (max-height: 600px) {
+  .welcome main {
+    padding: 8px 0 16px;
+  }
+  #welcome {
+    padding: 0 0 0 29vw;
+  }
+  .welcome .moon {
+    top: 25%;
+    right: 2%;
+    width: 7vw;
+  }
+  #welcome::after {
+    background-size: 100% 16svh, min(43vw, 72svh) auto;
+  }
+  h1 {
+    width: min(46vw, 62svh);
+  }
+  #start {
+    width: min(51vw, 385px);
+    padding: 14px;
+    gap: 8px;
+  }
+  #start p {
+    font-size: 17px;
+  }
+  input {
+    font-size: 17px;
+    padding-block: 8px;
+  }
+  #start .cta {
+    font-size: 20px;
+    min-height: 46px;
+    padding-block: 5px 8px;
+  }
+  .reward {
+    margin-top: 12px;
+    font-size: 13px;
+    padding-block: 0;
+  }
+  .reward svg {
+    height: 24px;
   }
 }
 #finish > div {

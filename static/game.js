@@ -79,7 +79,7 @@ function display(run, finished) {
     $("options").replaceChildren(
       ...run.options.map((text, option) => {
         const button = document.createElement("button");
-        const mark = document.createElement("b");
+        const mark = document.createElement("span");
         mark.textContent = "АБВГ"[option];
         button.append(mark, text);
         button.onclick = () => {
@@ -127,9 +127,6 @@ async function update(action, data, button) {
 $("start").onsubmit = (event) => {
   event.preventDefault();
   update("start", { name: $("name").value });
-};
-$("restart").onclick = () => {
-  if (confirm("Начать квест с первого вопроса?")) update("reset", {});
 };
 $("again").onclick = () => update("reset", {});
 window.addEventListener("pageshow", () => update("game"));
