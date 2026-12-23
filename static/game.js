@@ -11,25 +11,44 @@ function showError(message) {
   clearTimeout(errorTimer);
   errorTimer = setTimeout(() => ($("error").hidden = true), 5000);
 }
-function updateSound() {
-  sound.setAttribute("aria-pressed", String(!music.paused));
-  sound.title = music.paused ? "Включить музыку" : "Выключить музыку";
+function setMusicEnabled(enabled) {
+  sound.setAttribute("aria-pressed", String(enabled));
+  sound.title = enabled ? "Выключить музыку" : "Включить музыку";
+  if (!enabled) music.pause();
 }
-music.onplay = music.onpause = updateSound;
-music.onerror = () => {
-  music.pause();
-  showError(musicError);
-};
-sound.onclick = async () => {
-  if (!music.paused) return music.pause();
-  if (music.error) music.load();
+
+function resumeMusic(event) {
+  if (sound.contains(event.target) || sound.getAttribute("aria-pressed") !== "true") return;
+  if (music.paused) playMusic();
+}
+
+async function playMusic(automatic = false) {
   try {
     await music.play();
     if ($("error").textContent === musicError) $("error").hidden = true;
   } catch (error) {
-    if (!music.error && error.name !== "AbortError") showError(musicError);
+    if (error.name === "AbortError") return;
+    if (automatic && error.name === "NotAllowedError") {
+      document.addEventListener("click", resumeMusic);
+      document.addEventListener("keydown", resumeMusic);
+      return;
+    }
+    setMusicEnabled(false);
+    showError(musicError);
+  }
+}
+
+sound.onclick = () => {
+  const enabled = sound.getAttribute("aria-pressed") !== "true";
+  setMusicEnabled(enabled);
+  if (enabled) {
+    if (music.error) music.load();
+    playMusic();
   }
 };
+window.addEventListener("pageshow", () => {
+  if (sound.getAttribute("aria-pressed") === "true") playMusic(true);
+});
 window.addEventListener("pagehide", () => music.pause());
 
 function celebrate() {

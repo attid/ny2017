@@ -108,15 +108,15 @@ h2:focus {
   background: url(snow.svg) center bottom/100% 100%;
 }
 .left {
+  transform: scaleX(-1);
   left: -1.7%;
 }
 .right {
   right: -1.7%;
-  transform: scaleX(-1);
 }
 .pine {
   width: min(15vw, 31vh);
-  bottom: 8%;
+  bottom: 5%;
 }
 .welcome .snow {
   display: none;
@@ -561,7 +561,7 @@ noscript {
   }
   .pine {
     width: 18vw;
-    bottom: 4%;
+    bottom: 2%;
   }
   .snow {
     height: 7%;
